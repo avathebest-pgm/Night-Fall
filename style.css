@@ -1,0 +1,812 @@
+* {
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #020202;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: white;
+
+}
+
+
+body {
+
+    touch-action: none;
+
+}
+
+
+/* =========================
+   SCREENS
+========================= */
+
+.screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #171717 0%,
+            #050505 45%,
+            #000 100%
+        );
+
+    z-index: 1000;
+
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+
+    font-size:
+        clamp(55px, 12vw, 120px);
+
+    font-weight: 900;
+
+    letter-spacing:
+        clamp(8px, 2vw, 20px);
+
+    color: #eee;
+
+    text-shadow:
+        0 0 10px #555,
+        0 0 30px #222;
+
+    animation:
+        titlePulse 3s infinite;
+
+}
+
+
+.subtitle {
+
+    margin-top: 15px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+}
+
+
+@keyframes titlePulse {
+
+    0%,
+    100% {
+
+        opacity: 0.75;
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+
+    border: 1px solid #555;
+
+    background:
+        rgba(0, 0, 0, 0.7);
+
+    color: white;
+
+    padding: 16px 28px;
+
+    margin-top: 30px;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        0.2s;
+
+}
+
+
+button:hover {
+
+    background: white;
+
+    color: black;
+
+    border-color: white;
+
+}
+
+
+button:active {
+
+    transform: scale(0.96);
+
+}
+
+
+.controlsInfo {
+
+    margin-top: 25px;
+
+    color: #555;
+
+    font-size: 10px;
+
+    line-height: 22px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================
+   GAME
+========================= */
+
+#game {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    background: #000;
+
+}
+
+
+/* =========================
+   CANVAS
+========================= */
+
+#gameCanvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: #080808;
+
+}
+
+
+/* =========================
+   HUD
+========================= */
+
+#hud {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    right: 85px;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-start;
+
+    z-index: 50;
+
+    pointer-events: none;
+
+}
+
+
+.hudItem {
+
+    width: 150px;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #999;
+
+}
+
+
+.hudItem span {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+}
+
+
+.bar {
+
+    width: 100%;
+
+    height: 7px;
+
+    background: #222;
+
+    border: 1px solid #444;
+
+}
+
+
+#healthBar {
+
+    width: 100%;
+
+    height: 100%;
+
+    background: #aaa;
+
+    transition: width 0.2s;
+
+}
+
+
+#batteryBar {
+
+    width: 100%;
+
+    height: 100%;
+
+    background: #aaa;
+
+    transition: width 0.2s;
+
+}
+
+
+#keyStatus {
+
+    padding: 8px 12px;
+
+    background:
+        rgba(0, 0, 0, 0.65);
+
+    border:
+        1px solid #333;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    color: #888;
+
+}
+
+
+/* =========================
+   VIGNETTE
+========================= */
+
+#vignette {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 30%,
+            rgba(0,0,0,0.35) 65%,
+            rgba(0,0,0,0.9) 100%
+        );
+
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message {
+
+    position: absolute;
+
+    top: 20%;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color: #ddd;
+
+    font-size: 15px;
+
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    text-shadow:
+        0 0 10px black;
+
+    transition:
+        opacity 0.3s;
+
+}
+
+
+/* =========================
+   CROSSHAIR
+========================= */
+
+#crosshair {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    color:
+        rgba(255,255,255,0.5);
+
+    font-size: 20px;
+
+    z-index: 30;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================
+   PAUSE BUTTON
+========================= */
+
+#pauseBtn {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 20px;
+
+    width: 45px;
+
+    height: 45px;
+
+    padding: 0;
+
+    margin: 0;
+
+    font-size: 18px;
+
+    color: white;
+
+    background:
+        rgba(0,0,0,0.65);
+
+    border:
+        1px solid #555;
+
+    z-index: 200;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================
+   PAUSE MENU
+========================= */
+
+#pauseMenu {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(0,0,0,0.88);
+
+    z-index: 300;
+
+}
+
+
+.pauseTitle {
+
+    font-size:
+        clamp(42px, 9vw, 70px);
+
+    font-weight: 900;
+
+    letter-spacing: 10px;
+
+    color: #ddd;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 20px #333;
+
+}
+
+
+#pauseMenu button {
+
+    width: 220px;
+
+    margin: 7px 0;
+
+    padding: 14px;
+
+    background:
+        rgba(20,20,20,0.9);
+
+    border:
+        1px solid #444;
+
+    color: white;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+}
+
+
+#pauseMenu button:hover {
+
+    background: white;
+
+    color: black;
+
+    border-color: white;
+
+}
+
+
+/* =========================
+   MOBILE CONTROLS
+========================= */
+
+#mobileControls {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 80;
+
+    pointer-events: none;
+
+}
+
+
+#joystick {
+
+    position: absolute;
+
+    left: 25px;
+
+    bottom: 25px;
+
+    width: 125px;
+
+    height: 125px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.06);
+
+    border:
+        2px solid
+        rgba(255,255,255,0.15);
+
+    pointer-events: auto;
+
+}
+
+
+#joystickKnob {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 55px;
+
+    height: 55px;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.18);
+
+    border:
+        2px solid
+        rgba(255,255,255,0.3);
+
+}
+
+
+#flashlightBtn,
+#interactBtn {
+
+    position: absolute;
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 50%;
+
+    padding: 0;
+
+    margin: 0;
+
+    font-size: 25px;
+
+    pointer-events: auto;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.2);
+
+}
+
+
+#flashlightBtn {
+
+    right: 105px;
+
+    bottom: 35px;
+
+}
+
+
+#interactBtn {
+
+    right: 25px;
+
+    bottom: 95px;
+
+}
+
+
+#flashlightBtn:active,
+#interactBtn:active {
+
+    background:
+        rgba(255,255,255,0.25);
+
+}
+
+
+/* =========================
+   GAME OVER / WIN
+========================= */
+
+#gameOver,
+#winScreen {
+
+    display: none;
+
+}
+
+
+.bigText {
+
+    font-size:
+        clamp(40px, 9vw, 90px);
+
+    font-weight: 900;
+
+    letter-spacing:
+        clamp(4px, 1.5vw, 12px);
+
+    text-shadow:
+        0 0 20px #333;
+
+}
+
+
+#gameOver .bigText {
+
+    color: #aaa;
+
+}
+
+
+#winScreen .bigText {
+
+    color: #ddd;
+
+}
+
+
+.screen p {
+
+    margin-top: 20px;
+
+    color: #666;
+
+    letter-spacing: 4px;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 800px) {
+
+    #joystick,
+    #flashlightBtn,
+    #interactBtn {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =========================
+   SMALL PHONE
+========================= */
+
+@media (max-width: 500px) {
+
+    #hud {
+
+        top: 12px;
+
+        left: 12px;
+
+        right: 65px;
+
+    }
+
+
+    .hudItem {
+
+        width: 90px;
+
+        font-size: 8px;
+
+    }
+
+
+    #keyStatus {
+
+        font-size: 8px;
+
+        padding: 6px 8px;
+
+    }
+
+
+    #pauseBtn {
+
+        top: 12px;
+
+        right: 12px;
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+
+    .title {
+
+        letter-spacing: 8px;
+
+    }
+
+
+    .subtitle {
+
+        font-size: 9px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .pauseTitle {
+
+        font-size: 42px;
+
+    }
+
+}

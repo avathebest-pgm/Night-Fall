@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>NIGHTFALL</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MAIN MENU
+    ========================== -->
+
+    <div id="menu" class="screen">
+
+        <div class="title">
+            NIGHTFALL
+        </div>
+
+        <div class="subtitle">
+            DON'T LET IT FIND YOU
+        </div>
+
+        <button id="startBtn">
+            ENTER THE DARKNESS
+        </button>
+
+        <div class="controlsInfo">
+            <p>PC: WASD / ARROWS</p>
+            <p>MOBILE: TOUCH JOYSTICK</p>
+            <p>E: INTERACT &nbsp; | &nbsp; F: FLASHLIGHT</p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         GAME
+    ========================== -->
+
+    <div id="game">
+
+        <!-- HUD -->
+
+        <div id="hud">
+
+            <div class="hudItem">
+
+                <span>HEALTH</span>
+
+                <div class="bar">
+                    <div id="healthBar"></div>
+                </div>
+
+            </div>
+
+
+            <div class="hudItem">
+
+                <span>BATTERY</span>
+
+                <div class="bar">
+                    <div id="batteryBar"></div>
+                </div>
+
+            </div>
+
+
+            <div id="keyStatus">
+                🔑 NO KEY
+            </div>
+
+        </div>
+
+
+        <!-- CANVAS -->
+
+        <canvas id="gameCanvas"></canvas>
+
+
+        <!-- MESSAGE -->
+
+        <div id="message"></div>
+
+
+        <!-- VIGNETTE -->
+
+        <div id="vignette"></div>
+
+
+        <!-- CROSSHAIR -->
+
+        <div id="crosshair">
+            +
+        </div>
+
+
+        <!-- PAUSE BUTTON -->
+
+        <button id="pauseBtn">
+            Ⅱ
+        </button>
+
+
+        <!-- MOBILE CONTROLS -->
+
+        <div id="mobileControls">
+
+            <div id="joystick">
+
+                <div id="joystickKnob"></div>
+
+            </div>
+
+
+            <button id="flashlightBtn">
+                🔦
+            </button>
+
+
+            <button id="interactBtn">
+                ✋
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             PAUSE MENU
+        ========================== -->
+
+        <div id="pauseMenu">
+
+            <div class="pauseTitle">
+                PAUSED
+            </div>
+
+
+            <button id="resumeBtn">
+                RESUME
+            </button>
+
+
+            <button id="pauseRestartBtn">
+                RESTART
+            </button>
+
+
+            <button id="exitBtn">
+                EXIT TO MENU
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         GAME OVER
+    ========================== -->
+
+    <div id="gameOver" class="screen">
+
+        <div class="bigText">
+            IT FOUND YOU
+        </div>
+
+        <p>
+            THE DARKNESS WON
+        </p>
+
+        <button id="restartBtn">
+            TRY AGAIN
+        </button>
+
+        <button id="gameOverMenuBtn">
+            EXIT TO MENU
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         WIN
+    ========================== -->
+
+    <div id="winScreen" class="screen">
+
+        <div class="bigText">
+            YOU ESCAPED
+        </div>
+
+        <p>
+            BUT SOMETHING FOLLOWED YOU...
+        </p>
+
+        <button id="againBtn">
+            PLAY AGAIN
+        </button>
+
+        <button id="winMenuBtn">
+            EXIT TO MENU
+        </button>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
